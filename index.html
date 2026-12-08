@@ -221,6 +221,17 @@
       text-align: center;
     }
 
+    .portrait-photo {
+      width: min(250px, 72%);
+      aspect-ratio: 1 / 1;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border: 7px solid rgba(255, 255, 255, .12);
+      border-radius: 50%;
+      box-shadow: 0 15px 40px rgba(143, 82, 223, .35);
+    }
+
     .initials {
       width: 150px;
       height: 150px;
@@ -498,7 +509,7 @@
 
           <div class="actions">
             <a class="button" href="#projets">Voir mes projets</a>
-            <a class="button secondary" href="cv-marwa-benhida.pdf"
+            <a class="button secondary" href="./Marwa-Benhida-CV-Stage.pdf"
                target="_blank" rel="noopener">Voir mon CV</a>
             <a class="button secondary" href="#contact">Me contacter</a>
           </div>
@@ -506,8 +517,13 @@
 
         <div class="portrait-card">
           <div>
-            <div class="initials" aria-hidden="true">MB</div>
-            <p>Photo de profil à ajouter</p>
+            <img
+              class="portrait-photo"
+              src="./WhatsApp%20Image%202026-12-08%20at%2022.09.11.jpeg"
+              alt="Photo de profil de Marwa Benhida"
+              loading="lazy"
+            >
+            <p>Marwa Benhida</p>
           </div>
         </div>
       </div>
@@ -742,7 +758,7 @@
 
               <div class="contact-item">
                 <strong>E-mail</strong>
-                <a href="mailto:benhidamarwa8@gmail.com">
+                <a href="mailto:benhiamarwa8@gmail.com">
                   benhidamarwa8@gmail.com
                 </a>
               </div>
@@ -757,7 +773,7 @@
             </div>
           </article>
 
-          <form class="card form" id="contactForm" action="https://formsubmit.co/ajax/benhiamarwa8@gmail.com" method="POST">
+          <form class="card form" id="contactForm" action="https://formsubmit.co/benhiamarwa8@gmail.com" method="POST">
             <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio de Marwa">
             <input type="hidden" name="_template" value="table">
             <label>
@@ -776,7 +792,7 @@
             </label>
 
             <button class="button" id="contactSubmit" type="submit">Envoyer le message</button>
-            <small id="contactStatus" role="status" aria-live="polite">Votre message sera envoyé directement par e-mail.</small>
+            <small id="contactStatus" role="status" aria-live="polite">Après l’envoi, suis les instructions de confirmation de FormSubmit si elles apparaissent.</small>
           </form>
         </div>
       </div>
@@ -808,58 +824,7 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const contactForm = document.getElementById("contactForm");
-    const contactSubmit = document.getElementById("contactSubmit");
-    const contactStatus = document.getElementById("contactStatus");
-
-    contactForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-
-      if (!contactForm.reportValidity()) return;
-
-      // FormSubmit doit recevoir le formulaire depuis un site hébergé,
-      // pas depuis un fichier ouvert directement sur l'ordinateur.
-      if (window.location.protocol === "file:") {
-        contactStatus.textContent =
-          "Pour envoyer un message, ouvre ton portfolio depuis son adresse en ligne (GitHub Pages), pas depuis le fichier HTML sur ton ordinateur.";
-        return;
-      }
-
-      contactSubmit.disabled = true;
-      contactSubmit.textContent = "Envoi en cours…";
-      contactStatus.textContent = "Envoi de ton message…";
-
-      try {
-        const formData = new FormData(contactForm);
-        const data = Object.fromEntries(formData.entries());
-
-        const response = await fetch(contactForm.action, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(data)
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || result.success !== "true" && result.success !== true) {
-          throw new Error(result.message || "Le service n'a pas accepté le message.");
-        }
-
-        contactStatus.textContent =
-          "Merci ! Ton message a bien été transmis. Tu peux envoyer un autre message si nécessaire.";
-        contactForm.reset();
-      } catch (error) {
-        contactStatus.textContent =
-          "Échec de l'envoi : " + (error.message || "vérifie ta connexion et réessaie.") +
-          " Si c'est le premier envoi, vérifie aussi la boîte de réception et les spams de benhiamarwa8@gmail.com pour le lien d'activation FormSubmit.";
-      } finally {
-        contactSubmit.disabled = false;
-        contactSubmit.textContent = "Envoyer le message";
-      }
-    });
+    // Le formulaire utilise l’envoi HTML standard de FormSubmit (POST).
   </script>
 </body>
 </html>
