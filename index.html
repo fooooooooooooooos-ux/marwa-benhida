@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Marwa Benhida, étudiante en BTS SIO option SISR.">
+  <title>Marwa Benhida — Portfolio BTS SIO SISR</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #100824;
+      --surface: #1b1031;
+      --text: #fffaff;
+      --muted: #c9bddb;
+      --purple: #bb83ff;
+      --purple-dark: #8f52df;
+      --yellow: #ffdf68;
+      --border: rgba(235, 213, 255, .15);
+      --shadow: 0 20px 55px rgba(0, 0, 0, .28);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(128, 65, 199, .25), transparent 35%),
+        radial-gradient(ellipse at 85% 38%, rgba(255, 215, 91, .08), transparent 25%),
+        var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, var(--yellow) 1px, transparent 1.7px),
+        radial-gradient(circle, #fff 1px, transparent 1.7px);
+      background-size: 97px 97px, 137px 137px;
+      background-position: 0 0, 38px 61px;
+      animation: starGlow 5s ease-in-out infinite;
+    }
+
+    @keyframes starGlow {
+      0%, 100% { opacity: .45; }
+      50% { opacity: .9; }
+    }
+
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(16, 8, 36, .92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--text);
+      font-size: 1.2rem;
+      font-weight: 850;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--yellow); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: var(--yellow); }
+
+    .menu-button {
+      display: none;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero { padding: 86px 0 66px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 223, 104, .25);
+      border-radius: 999px;
+      background: rgba(255, 223, 104, .08);
+      color: var(--yellow);
+      font-size: .85rem;
+      font-weight: 750;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8df0c4;
+      box-shadow: 0 0 12px #8df0c4;
+    }
+
+    h1 {
+      margin: 20px 0 12px;
+      font-size: clamp(2.7rem, 7vw, 5rem);
+      line-height: 1.04;
+      letter-spacing: -.065em;
+    }
+
+    h1 span { color: var(--yellow); }
+
+    .hero-subtitle {
+      margin: 0 0 18px;
+      color: #d7b6ff;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 700;
+    }
+
+    .hero-copy { max-width: 650px; color: var(--muted); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--yellow), #f6bd3c);
+      color: #251539;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(255, 223, 104, .2);
+    }
+
+    .button.secondary {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+    }
+
+    .button.secondary:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .portrait-card {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(255, 223, 104, .2), transparent 27%),
+        radial-gradient(circle at 20% 85%, rgba(187, 131, 255, .25), transparent 38%),
+        linear-gradient(145deg, #261842, #160d29);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .initials {
+      width: 150px;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      border: 7px solid rgba(255, 255, 255, .12);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: white;
+      font-size: 3rem;
+      font-weight: 850;
+      box-shadow: 0 15px 40px rgba(143, 82, 223, .35);
+    }
+
+    .portrait-card p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    section { padding: 65px 0; }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      color: var(--yellow);
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    h2 {
+      margin: 7px 0 10px;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -.05em;
+    }
+
+    .section-intro { margin: 0; color: var(--muted); }
+
+    .card {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(38, 24, 66, .96), rgba(27, 16, 49, .96));
+      box-shadow: var(--shadow);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 20px;
+    }
+
+    .note-card {
+      background: linear-gradient(145deg, rgba(143, 82, 223, .22), rgba(255, 223, 104, .08));
+      border-color: rgba(255, 223, 104, .18);
+    }
+
+    .timeline { display: grid; gap: 16px; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 22px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(27, 16, 49, .9);
+    }
+
+    .timeline-date { color: var(--yellow); font-weight: 800; }
+    .timeline-item h3 { margin: 0 0 6px; }
+    .timeline-item p { margin: 0; color: var(--muted); }
+
+    .skill-groups {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 11px;
+      border: 1px solid rgba(187, 131, 255, .23);
+      border-radius: 999px;
+      background: rgba(187, 131, 255, .1);
+      color: #e2c7ff;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card h3 { margin: 0 0 8px; }
+    .project-card p { margin: 0 0 16px; color: var(--muted); }
+    .project-card .tags { margin-top: auto; }
+
+    .project-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 223, 104, .2);
+      border-radius: 13px;
+      background: rgba(255, 223, 104, .09);
+      color: var(--yellow);
+      font-weight: 850;
+    }
+
+    .status {
+      width: fit-content;
+      margin-bottom: 12px;
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 223, 104, .2);
+      border-radius: 999px;
+      background: rgba(255, 223, 104, .08);
+      color: var(--yellow);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .certification {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+    }
+
+    .watch-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 223, 104, .12), transparent 25%),
+        linear-gradient(125deg, rgba(143, 82, 223, .18), rgba(27, 16, 49, .96));
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 20px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .contact-item { color: var(--muted); }
+    .contact-item strong { display: block; color: var(--text); }
+    .contact-item a { color: var(--yellow); overflow-wrap: anywhere; }
+
+    .form { display: grid; gap: 13px; }
+    label { font-weight: 700; }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 5px;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(10, 5, 24, .6);
+      color: var(--text);
+    }
+
+    textarea { min-height: 125px; resize: vertical; }
+
+    input:focus, textarea:focus {
+      outline: 3px solid rgba(187, 131, 255, .18);
+      border-color: var(--purple);
+    }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-card { min-height: 250px; }
+      .skill-groups { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .menu-button { display: block; }
+
+      .nav {
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 0 6px;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .timeline-item,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="brand" href="#accueil">Marwa<span>.</span></a>
+
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">
+        Menu
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#profil">Profil</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#veille">Veille</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Portfolio étudiant</span>
+          <h1>Marwa <span>Benhida</span></h1>
+          <p class="hero-subtitle">Étudiante en BTS SIO — 1re année, option SISR</p>
+          <p class="hero-copy">
+            Bienvenue dans mon univers, un espace qui reflète ma curiosité, ma créativité
+            et mon envie de découvrir, d’apprendre et de grandir chaque jour.
+          </p>
+
+          <div class="actions">
+            <a class="button" href="#projets">Voir mes projets</a>
+            <a class="button secondary" href="cv-marwa-benhida.pdf"
+               target="_blank" rel="noopener">Voir mon CV</a>
+            <a class="button secondary" href="#contact">Me contacter</a>
+          </div>
+        </div>
+
+        <div class="portrait-card">
+          <div>
+            <div class="initials" aria-hidden="true">MB</div>
+            <p>Photo de profil à ajouter</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profil">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">À propos</span>
+          <h2>Mon profil</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="card">
+            <p>
+              Après l’obtention de mon baccalauréat scientifique, option sciences physiques,
+              j’ai choisi de poursuivre mes études en BTS SIO (Services Informatiques aux
+              Organisations), option SISR (Solutions d’Infrastructure, Systèmes et Réseaux).
+            </p>
+            <p>
+              Mon objectif est de développer mes compétences, d’acquérir une expérience
+              professionnelle dans l’informatique et de me spécialiser ensuite en cybersécurité.
+            </p>
+          </article>
+
+          <aside class="card note-card">
+            <span class="section-kicker">Recherche de stage</span>
+            <h3>Stage en informatique — systèmes et réseaux</h3>
+            <p>
+              Je recherche un stage de <strong>4 semaines à 3 mois</strong>,
+              entre <strong>mai et août 2027</strong>, à Besançon ou dans les environs,
+              dans les domaines du support informatique, des systèmes et des réseaux.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="parcours">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Formation</span>
+          <h2>Mon parcours</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">2026 — en cours</div>
+            <div>
+              <h3>BTS SIO, option SISR</h3>
+              <p>
+                Formation aux systèmes, réseaux, serveurs, support informatique
+                et sécurité des équipements et données.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">2025–2026</div>
+            <div>
+              <h3>Baccalauréat scientifique — option sciences physiques</h3>
+              <p>Formation suivie au Maroc.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Compétences techniques</span>
+          <h2>Mes compétences</h2>
+        </div>
+
+        <div class="skill-groups">
+          <article class="card">
+            <h3>Systèmes</h3>
+            <div class="tags">
+              <span class="tag">Windows</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Windows Server</span>
+              <span class="tag">Active Directory</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Réseaux</h3>
+            <div class="tags">
+              <span class="tag">TCP/IP</span>
+              <span class="tag">VLAN</span>
+              <span class="tag">Cisco</span>
+              <span class="tag">MikroTik</span>
+              <span class="tag">Wi-Fi</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Gestion et support</h3>
+            <div class="tags">
+              <span class="tag">GLPI</span>
+              <span class="tag">OCS Inventory</span>
+              <span class="tag">Maintenance</span>
+              <span class="tag">Résolution d’incidents</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Sécurité</h3>
+            <div class="tags">
+              <span class="tag">Cybersécurité</span>
+              <span class="tag">VPN</span>
+              <span class="tag">Pare-feu</span>
+              <span class="tag">Sauvegardes</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certification">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Certification</span>
+          <h2>Formation complémentaire</h2>
+        </div>
+
+        <article class="card certification">
+          <div>
+            <h3>Using Computer and Mobile Devices — Cisco Networking Academy</h3>
+            <p>
+              Formation sur les bases de l’informatique, les appareils mobiles,
+              les composants informatiques et les systèmes d’exploitation.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Portfolio</span>
+          <h2>Mes réalisations</h2>
+        </div>
+
+        <div class="project-grid">
+          <article class="card project-card">
+            <span class="status">En cours de réalisation</span>
+            <span class="project-number">01</span>
+            <h3>Gestion de parc avec GLPI</h3>
+            <p>Gestion des équipements et des demandes de support technique.</p>
+            <div class="tags">
+              <span class="tag">GLPI</span>
+              <span class="tag">OCS Inventory</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <span class="status">Projet scolaire</span>
+            <span class="project-number">02</span>
+            <h3>Planification d’un projet</h3>
+            <p>Organisation des tâches, ressources et délais avec Microsoft Project.</p>
+            <div class="tags">
+              <span class="tag">Microsoft Project</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <span class="status">En cours de réalisation</span>
+            <span class="project-number">03</span>
+            <h3>Création de mon portfolio</h3>
+            <p>Présentation de mon parcours, mes compétences et mes projets.</p>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <span class="status">En cours de réalisation</span>
+            <span class="project-number">04</span>
+            <h3>Découverte des réseaux</h3>
+            <p>Laboratoire réseau réalisé avec Cisco Packet Tracer.</p>
+            <div class="tags">
+              <span class="tag">Packet Tracer</span>
+              <span class="tag">Réseaux locaux</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="veille">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Développement professionnel</span>
+          <h2>Veille cybersécurité</h2>
+        </div>
+
+        <div class="card watch-card">
+          <div>
+            <h3>Ma veille sur la cybersécurité</h3>
+            <p>Ressources de veille partagées sur PearlTrees.</p>
+          </div>
+
+          <a class="button"
+             href="https://www.pearltrees.com/les_veilles_de_sacha/cybersecurite/id88192699"
+             target="_blank" rel="noopener noreferrer">
+            Consulter la veille
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Échangeons</span>
+          <h2>Me contacter</h2>
+        </div>
+
+        <div class="contact-grid">
+          <article class="card">
+            <h3>Mes coordonnées</h3>
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Ville</strong>
+                Besançon
+              </div>
+
+              <div class="contact-item">
+                <strong>E-mail</strong>
+                <a href="mailto:benhidamarwa8@gmail.com">
+                  benhidamarwa8@gmail.com
+                </a>
+              </div>
+
+              <div class="contact-item">
+                <strong>LinkedIn</strong>
+                <a href="https://www.linkedin.com/in/marwa-b-11712244b/"
+                   target="_blank" rel="noopener noreferrer">
+                  Voir mon profil LinkedIn
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <form class="card form" id="contactForm" action="https://formsubmit.co/ajax/benhiamarwa8@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio de Marwa">
+            <input type="hidden" name="_template" value="table">
+            <label>
+              Votre nom
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+
+            <label>
+              Votre adresse e-mail
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+
+            <label>
+              Votre message
+              <textarea name="message" required></textarea>
+            </label>
+
+            <button class="button" id="contactSubmit" type="submit">Envoyer le message</button>
+            <small id="contactStatus" role="status" aria-live="polite">Votre message sera envoyé directement par e-mail.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Marwa Benhida</span>
+      <span>Portfolio — BTS SIO option SISR</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const contactForm = document.getElementById("contactForm");
+    const contactSubmit = document.getElementById("contactSubmit");
+    const contactStatus = document.getElementById("contactStatus");
+
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!contactForm.reportValidity()) return;
+
+      // FormSubmit doit recevoir le formulaire depuis un site hébergé,
+      // pas depuis un fichier ouvert directement sur l'ordinateur.
+      if (window.location.protocol === "file:") {
+        contactStatus.textContent =
+          "Pour envoyer un message, ouvre ton portfolio depuis son adresse en ligne (GitHub Pages), pas depuis le fichier HTML sur ton ordinateur.";
+        return;
+      }
+
+      contactSubmit.disabled = true;
+      contactSubmit.textContent = "Envoi en cours…";
+      contactStatus.textContent = "Envoi de ton message…";
+
+      try {
+        const formData = new FormData(contactForm);
+        const data = Object.fromEntries(formData.entries());
+
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.success !== "true" && result.success !== true) {
+          throw new Error(result.message || "Le service n'a pas accepté le message.");
+        }
+
+        contactStatus.textContent =
+          "Merci ! Ton message a bien été transmis. Tu peux envoyer un autre message si nécessaire.";
+        contactForm.reset();
+      } catch (error) {
+        contactStatus.textContent =
+          "Échec de l'envoi : " + (error.message || "vérifie ta connexion et réessaie.") +
+          " Si c'est le premier envoi, vérifie aussi la boîte de réception et les spams de benhiamarwa8@gmail.com pour le lien d'activation FormSubmit.";
+      } finally {
+        contactSubmit.disabled = false;
+        contactSubmit.textContent = "Envoyer le message";
+      }
+    });
+  </script>
+</body>
+</html>
