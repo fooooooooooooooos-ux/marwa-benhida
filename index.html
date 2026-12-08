@@ -221,6 +221,17 @@
       text-align: center;
     }
 
+    .portrait-photo {
+      width: min(250px, 72%);
+      aspect-ratio: 1 / 1;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border: 7px solid rgba(255, 255, 255, .12);
+      border-radius: 50%;
+      box-shadow: 0 15px 40px rgba(143, 82, 223, .35);
+    }
+
     .initials {
       width: 150px;
       height: 150px;
@@ -506,8 +517,13 @@
 
         <div class="portrait-card">
           <div>
-            <div class="initials" aria-hidden="true">MB</div>
-            <p>Photo de profil à ajouter</p>
+            <img
+              class="portrait-photo"
+              src="./WhatsApp%20Image%202026-12-08%20at%2022.09.11.jpeg"
+              alt="Photo de profil de Marwa Benhida"
+              loading="lazy"
+            >
+            <p>Marwa Benhida</p>
           </div>
         </div>
       </div>
